@@ -1,0 +1,19 @@
+FROM fedora:45
+
+LABEL description="Container for running HashiCorp Vault"
+LABEL org.opencontainers.image.authors="John Lamb <jolamb@redhat.com>"
+LABEL version="1.0"
+
+USER 0
+
+RUN curl -sSL https://rpm.releases.hashicorp.com/fedora/hashicorp.repo > /etc/yum.repos.d/hashicorp.repo \
+     && dnf --assumeyes update \
+     && dnf --assumeyes install vault \
+     && dnf --enablerepo=\* clean all
+
+ENTRYPOINT ["/usr/bin/vault"]
+
+# BUILD:
+#   podman build . --tag "jolamb_vault:latest"
+# USAGE:
+#   podman run --env VAULT_ADDR --env VAULT_TOKEN --rm --cap-add=CAP_IPC_LOCK jolamb_vault:latest

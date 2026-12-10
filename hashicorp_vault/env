@@ -1,0 +1,1 @@
+alias vault='podman run --env VAULT_ADDR --env VAULT_TOKEN --rm --cap-add=CAP_IPC_LOCK jolamb_vault:latest'
