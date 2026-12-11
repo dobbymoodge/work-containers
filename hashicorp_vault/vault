@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
+_source_here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+source "${_source_here}"/vars.sh
 
-podman run --env VAULT_ADDR --env VAULT_TOKEN --rm --cap-add=CAP_IPC_LOCK jolamb_vault:latest "${@}"
+podman run --env VAULT_ADDR --env VAULT_TOKEN --rm --cap-add=CAP_IPC_LOCK "${IMAGE_NAME}" "${@}"
+
+unset _source_here
